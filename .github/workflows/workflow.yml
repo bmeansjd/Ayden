@@ -1,0 +1,16 @@
+name: Repository check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  repository-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Verify repository files
+        run: |
+          test -f README.md
+          test -f LICENSE
